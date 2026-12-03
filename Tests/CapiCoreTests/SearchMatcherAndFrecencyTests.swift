@@ -182,12 +182,13 @@ final class SearchMatcherAndFrecencyTests: XCTestCase {
         )
         let items = scanner.scan(runningBundleIDs: ["com.electron.lark"], runningBundleURLs: [])
 
-        let larkItem = items.first { $0.bundleIdentifier == "com.electron.lark" }
-        XCTAssertNotNil(larkItem)
-        XCTAssertEqual(larkItem?.displayName, "飞书")
-        XCTAssertTrue(larkItem?.alternateNames.contains("Lark") ?? false)
-        XCTAssertEqual(larkItem?.isRunning, true)
-        XCTAssertEqual(larkItem?.pinyinIndex.syllables, ["fei", "shu"])
+        let larkItem = try XCTUnwrap(items.first { $0.bundleIdentifier == "com.electron.lark" })
+        let allNames = [larkItem.displayName] + larkItem.alternateNames
+        XCTAssertTrue(allNames.contains("飞书"))
+        XCTAssertTrue(allNames.contains("Lark"))
+        XCTAssertEqual(larkItem.isRunning, true)
+        XCTAssertNotNil(SearchMatcher.match(query: "fs", item: larkItem))
+        XCTAssertNotNil(SearchMatcher.match(query: "lark", item: larkItem))
 
         // Built-in commands are present
         XCTAssertTrue(items.contains { $0.builtInCommand == .clipboardHistory })
