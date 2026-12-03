@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+.DS_Store
+dist/
+*.xcodeproj/
+DerivedData/
+.private/
+.agents/
+skills-lock.json
